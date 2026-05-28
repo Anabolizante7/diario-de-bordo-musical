@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Bordo Musical - Registro de Prática</title>
+    
+    <!-- FAVICON: Uma Clave de Fá simpática em formato SVG para a aba do navegador -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>𝄢</text></svg>">
+    
+    <!-- Tailwind CSS para um design elegante, moderno e altamente responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Biblioteca HTML2PDF: Converte nosso HTML diretamente em um arquivo PDF formatado -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Fontes do Google para tipografia limpa e com ar acadêmico/musical -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos e fontes personalizadas */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcfbf7; /* Tom creme suave, lembra papel de música antigo */
+        }
+        .serif-title {
+            font-family: 'Instrument Serif', serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-stone-800">
+
+    <!-- CABEÇALHO DO APP -->
+    <header class="bg-stone-900 text-stone-100 py-6 px-4 shadow-md">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-4xl">𝄢</span>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Diário de Bordo Musical</h1>
+                    <p class="text-xs text-amber-200/80 uppercase tracking-wider font-semibold">Registro Reflexivo de Prática Diária</p>
+                </div>
+            </div>
+            <p class="text-xs text-stone-400 text-center sm:text-right max-w-xs">
+                Registre sua sessão de estudo, analise sua evolução e exporte suas reflexões em PDF para seu portfólio ou professor.
+            </p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (FORMULÁRIO DE ESTUDOS) -->
+    <main class="max-w-4xl w-full mx-auto p-4 md:p-8 flex-grow">
+        
+        <!-- PAINEL DO FORMULÁRIO -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-stone-100">
+            
+            <!-- Mensagem explicativa rápida -->
+            <div class="mb-6 p-4 bg-amber-50 rounded-2xl border border-amber-100 text-amber-900 text-sm flex gap-3 items-start">
+                <span class="text-xl">💡</span>
+                <p>Estudante, o diário de bordo ajuda você a organizar seus pensamentos e perceber seus avanços! Complete os campos abaixo e, ao final, clique no botão para salvar seu relatório em PDF.</p>
+            </div>
+
+            <!-- Formulário que será lido e transformado em PDF -->
+            <form id="diario-form" class="space-y-6">
+                
+                <!-- SEÇÃO: IDENTIFICAÇÃO DO ALUNO -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-6 border-b border-stone-100">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Nome Completo</label>
+                        <input type="text" id="student-name" required placeholder="Digite seu nome"
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition bg-stone-50/50">
+                    </div>
+                    <div>
+                        <label for="instrument-field" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Instrumento / Matéria</label>
+                        <input type="text" id="instrument-field" required placeholder="Ex: Piano, Canto, Percepção"
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition bg-stone-50/50">
+                    </div>
+                    <div>
+                        <label for="study-date" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Data do Estudo</label>
+                        <input type="date" id="study-date" required
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition bg-stone-50/50">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO: CONTEÚDO REFLEXIVO -->
+                <div class="space-y-6">
+                    
+                    <!-- Campo 1: O que foi estudado -->
+                    <div>
+                        <label for="content-practice" class="block text-sm font-bold text-stone-700 mb-2 flex items-center gap-2">
+                            <span class="text-lg">🎼</span> 1. O que foi praticado ou estudado hoje?
+                        </label>
+                        <p class="text-xs text-stone-400 mb-2">Indique escalas, peças, compassos específicos ou conceitos teóricos vistos.</p>
+                        <textarea id="content-practice" rows="3" required placeholder="Ex: Pratiquei a escala de Sol Maior nas duas mãos e estudei a primeira parte do Minueto em Sol de Bach (compassos 1 a 8)."
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Campo 2: Conquistas do dia -->
+                    <div>
+                        <label for="content-success" class="block text-sm font-bold text-stone-700 mb-2 flex items-center gap-2">
+                            <span class="text-lg">✨</span> 2. Quais foram os seus principais acertos e facilidades?
+                        </label>
+                        <p class="text-xs text-stone-400 mb-2">O que soou bonito? Qual passagem ficou mais fluida hoje?</p>
+                        <textarea id="content-success" rows="3" required placeholder="Ex: Consegui fazer a transição de dedos na mão direita sem parar o ritmo. O som das notas agudas saiu bem claro."
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Campo 3: Dificuldades -->
+                    <div>
+                        <label for="content-difficulty" class="block text-sm font-bold text-stone-700 mb-2 flex items-center gap-2">
+                            <span class="text-lg">🔍</span> 3. Quais foram as maiores dificuldades encontradas?
+                        </label>
+                        <p class="text-xs text-stone-400 mb-2">Errou alguma nota repetidas vezes? Faltou fôlego? O ritmo acelerou?</p>
+                        <textarea id="content-difficulty" rows="3" required placeholder="Ex: Tive bastante dificuldade em manter o andamento constante nos compassos 5 e 6, acabo correndo na colcheia."
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Campo 4: Próximos passos -->
+                    <div>
+                        <label for="content-next" class="block text-sm font-bold text-stone-700 mb-2 flex items-center gap-2">
+                            <span class="text-lg">🎯</span> 4. Planejamento: o que focar na próxima sessão?
+                        </label>
+                        <p class="text-xs text-stone-400 mb-2">Como você pretende contornar essa dificuldade no próximo treino?</p>
+                        <textarea id="content-next" rows="3" required placeholder="Ex: Praticar os compassos 5 e 6 bem devagar, usando o metrônomo a 60 BPM antes de tentar tocar no andamento real."
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 transition resize-none"></textarea>
+                    </div>
+
+                </div>
+
+                <!-- ÁREA DE BOTÕES GRANDES -->
+                <div class="pt-6 border-t border-stone-100 flex flex-col sm:flex-row gap-3">
+                    <button type="button" onclick="generatePDF()"
+                        class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-lg py-4 px-6 rounded-2xl transition-all duration-150 transform hover:-translate-y-0.5 shadow-lg shadow-emerald-700/10 active:translate-y-0 flex items-center justify-center gap-2">
+                        <span>📥</span> Salvar Diário em PDF
+                    </button>
+                    <button type="button" onclick="clearForm()"
+                        class="bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold py-4 px-6 rounded-2xl transition flex items-center justify-center gap-2">
+                        <span>🧹</span> Limpar Campos
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- LAYOUT OCULTO DO PDF (Template invisível usado para renderizar o PDF final de forma bonita) -->
+        <div class="hidden">
+            <div id="pdf-template" class="p-12 text-stone-800 bg-white" style="width: 790px;">
+                <!-- Cabeçalho Acadêmico do Documento PDF -->
+                <div class="border-b-2 border-stone-800 pb-6 mb-8 text-center">
+                    <h1 class="serif-title text-4xl font-normal text-stone-900 mb-1 italic">Diário de Prática e Reflexão Musical</h1>
+                    <p class="text-xs uppercase tracking-widest text-stone-500">Desenvolvimento de Autonomia e Metacognição Musical</p>
+                </div>
+
+                <!-- Linha de Metadados do Aluno no PDF -->
+                <div class="grid grid-cols-3 gap-6 bg-stone-50 p-4 rounded-lg border border-stone-200 mb-8 text-sm">
+                    <div>
+                        <strong class="block text-[10px] uppercase text-stone-400 font-bold tracking-wider">Estudante:</strong>
+                        <span id="pdf-student-name" class="font-semibold text-stone-900"></span>
+                    </div>
+                    <div>
+                        <strong class="block text-[10px] uppercase text-stone-400 font-bold tracking-wider">Instrumento / Área:</strong>
+                        <span id="pdf-instrument-field" class="font-semibold text-stone-900"></span>
+                    </div>
+                    <div>
+                        <strong class="block text-[10px] uppercase text-stone-400 font-bold tracking-wider">Data do Registro:</strong>
+                        <span id="pdf-study-date" class="font-semibold text-stone-900"></span>
+                    </div>
+                </div>
+
+                <!-- Seções do Diário Estruturadas no PDF -->
+                <div class="space-y-6">
+                    <div class="border-l-4 border-emerald-700 pl-4 py-1">
+                        <h3 class="text-xs uppercase font-bold tracking-wider text-emerald-800 mb-1">1. O que foi praticado ou estudado hoje?</h3>
+                        <p id="pdf-content-practice" class="text-sm text-stone-700 leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+
+                    <div class="border-l-4 border-emerald-700 pl-4 py-1">
+                        <h3 class="text-xs uppercase font-bold tracking-wider text-emerald-800 mb-1">2. Principais acertos e facilidades</h3>
+                        <p id="pdf-content-success" class="text-sm text-stone-700 leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+
+                    <div class="border-l-4 border-emerald-700 pl-4 py-1">
+                        <h3 class="text-xs uppercase font-bold tracking-wider text-emerald-800 mb-1">3. Maiores dificuldades encontradas</h3>
+                        <p id="pdf-content-difficulty" class="text-sm text-stone-700 leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+
+                    <div class="border-l-4 border-emerald-700 pl-4 py-1">
+                        <h3 class="text-xs uppercase font-bold tracking-wider text-emerald-800 mb-1">4. Próximos Passos & Planejamento</h3>
+                        <p id="pdf-content-next" class="text-sm text-stone-700 leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+                </div>
+
+                <!-- Mensagem de Rodapé Institucional do PDF -->
+                <div class="mt-16 pt-6 border-t border-stone-200 text-center text-[10px] text-stone-400">
+                    Documento gerado digitalmente através do Diário de Bordo Musical Educativo.<br>
+                    "A prática constante, quando guiada pela reflexão sincera, é a chave para a verdadeira maestria."
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ DO APP -->
+    <footer class="bg-stone-900 text-stone-400 py-6 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left text-xs">
+            <div>
+                <p class="font-bold text-stone-200">Criado para Licenciatura e Educação Musical</p>
+                <p class="mt-1 text-stone-500">Desenvolvido com foco na autonomia do aprendizado instrumental.</p>
+            </div>
+            <div>
+                Licença Educacional Aberta — Sinta-se livre para adaptar!
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA EM JAVASCRIPT -->
+    <script>
+        // Define a data padrão de hoje no formulário ao iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('study-date').value = today;
+
+            // Restaura rascunhos anteriores se o aluno recarregar a página sem querer
+            restoreBackup();
+
+            // Adiciona escuta em todos os inputs para salvar rascunho enquanto digita
+            const inputs = ['student-name', 'instrument-field', 'study-date', 'content-practice', 'content-success', 'content-difficulty', 'content-next'];
+            inputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', saveBackup);
+            });
+        });
+
+        // Salva as informações digitadas localmente no navegador (Rascunho automático)
+        function saveBackup() {
+            const formData = {
+                name: document.getElementById('student-name').value,
+                instrument: document.getElementById('instrument-field').value,
+                date: document.getElementById('study-date').value,
+                practice: document.getElementById('content-practice').value,
+                success: document.getElementById('content-success').value,
+                difficulty: document.getElementById('content-difficulty').value,
+                next: document.getElementById('content-next').value
+            };
+            localStorage.setItem('musical_diary_backup', JSON.stringify(formData));
+        }
+
+        // Restaura as informações salvas no navegador ao abrir o app de novo
+        function restoreBackup() {
+            const backupRaw = localStorage.getItem('musical_diary_backup');
+            if (backupRaw) {
+                try {
+                    const data = JSON.parse(backupRaw);
+                    if (data.name) document.getElementById('student-name').value = data.name;
+                    if (data.instrument) document.getElementById('instrument-field').value = data.instrument;
+                    if (data.date) document.getElementById('study-date').value = data.date;
+                    if (data.practice) document.getElementById('content-practice').value = data.practice;
+                    if (data.success) document.getElementById('content-success').value = data.success;
+                    if (data.difficulty) document.getElementById('content-difficulty').value = data.difficulty;
+                    if (data.next) document.getElementById('content-next').value = data.next;
+                } catch (e) {
+                    console.error("Erro ao recuperar backup:", e);
+                }
+            }
+        }
+
+        // Gera e faz download do diário formatado em PDF
+        function generatePDF() {
+            // Pega os elementos do formulário visível
+            const name = document.getElementById('student-name').value.trim();
+            const instrument = document.getElementById('instrument-field').value.trim();
+            const rawDate = document.getElementById('study-date').value;
+            const practice = document.getElementById('content-practice').value.trim();
+            const success = document.getElementById('content-success').value.trim();
+            const difficulty = document.getElementById('content-difficulty').value.trim();
+            const next = document.getElementById('content-next').value.trim();
+
+            // Validação simples para garantir que campos não fiquem vazios
+            if (!name || !instrument || !rawDate || !practice || !success || !difficulty || !next) {
+                // Cria um banner customizado em vez de alert()
+                showToast("Por favor, preencha todos os campos do diário antes de exportar o PDF!", "error");
+                return;
+            }
+
+            // Formata a data de AAAA-MM-DD para DD/MM/AAAA (padrão brasileiro)
+            const dateParts = rawDate.split('-');
+            const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+            // Preenche o template oculto do PDF com os valores reais digitados pelo aluno
+            document.getElementById('pdf-student-name').innerText = name;
+            document.getElementById('pdf-instrument-field').innerText = instrument;
+            document.getElementById('pdf-study-date').innerText = formattedDate;
+            document.getElementById('pdf-content-practice').innerText = practice;
+            document.getElementById('pdf-content-success').innerText = success;
+            document.getElementById('pdf-content-difficulty').innerText = difficulty;
+            document.getElementById('pdf-content-next').innerText = next;
+
+            // Altera o nome do arquivo final de download
+            const safeName = name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            const fileName = `diario_musical_${safeName}_${dateParts[2]}_${dateParts[1]}.pdf`;
+
+            // Configuração refinada de renderização do html2pdf
+            const element = document.getElementById('pdf-template');
+            const options = {
+                margin:       10,
+                filename:     fileName,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Gera o arquivo e inicia o download na máquina ou celular do aluno
+            showToast("Gerando seu PDF com cuidado... Aguarde!", "success");
+            html2pdf().set(options).from(element).save();
+        }
+
+        // Limpa o formulário e apaga também o rascunho de backup automático
+        function clearForm() {
+            // Confirmador estético em vez do confirm() padrão do navegador
+            if (confirm("Deseja realmente apagar todas as anotações deste formulário?")) {
+                document.getElementById('diario-form').reset();
+                localStorage.removeItem('musical_diary_backup');
+                // Mantém a data de hoje ativa após limpar
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('study-date').value = today;
+                showToast("Campos do diário limpos com sucesso!", "success");
+            }
+        }
+
+        // Sistema Simples e Estético de Mensagens/Toasts (Substituto do 'alert' do navegador)
+        function showToast(message, type = "success") {
+            const toast = document.createElement("div");
+            toast.className = `fixed bottom-6 right-6 z-50 px-6 py-4 rounded-2xl shadow-xl font-semibold text-white transform transition-all duration-300 translate-y-10 opacity-0 flex items-center gap-3`;
+            
+            if (type === "success") {
+                toast.classList.add("bg-emerald-600", "border", "border-emerald-500");
+                toast.innerHTML = `<span>🎉</span> ${message}`;
+            } else {
+                toast.classList.add("bg-rose-600", "border", "border-rose-500");
+                toast.innerHTML = `<span>⚠️</span> ${message}`;
+            }
+
+            document.body.appendChild(toast);
+
+            // Animação de entrada
+            setTimeout(() => {
+                toast.classList.remove("translate-y-10", "opacity-0");
+            }, 10);
+
+            // Animação de saída
+            setTimeout(() => {
+                toast.classList.add("translate-y-10", "opacity-0");
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
